@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ABO 性别信息素测试</title>
+  <!-- 免费开源字体：思源黑体 Noto Sans SC (SIL OFL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-main: 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #f5f2e9;
+      color: #2b2a26;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 14px 10px 40px;
+    }
+
+    .app {
+      max-width: 620px;
+      width: 100%;
+      background: #fbf9f3;
+      border: 1px solid #e4dfd2;
+      border-radius: 26px;
+      box-shadow: 0 10px 28px rgba(70, 80, 55, 0.08);
+      padding: 22px 18px 30px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2f3a2a;
+      letter-spacing: 0.02em;
+    }
+
+    .menu-icon {
+      width: 22px;
+      height: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.55;
+    }
+    .menu-icon span {
+      height: 2px;
+      background: #2f3a2a;
+      border-radius: 2px;
+    }
+
+    /* ===== 封面 ===== */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px 6px 12px;
+    }
+
+    .cover-symbol {
+      font-size: 3.4rem;
+      line-height: 1;
+      color: #5f8d4e;
+      margin-bottom: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-family: var(--font-main);
+    }
+
+    .cover-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #263022;
+      margin-bottom: 10px;
+    }
+
+    .cover-subtitle {
+      font-size: 0.96rem;
+      color: #6b7562;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      max-width: 340px;
+    }
+
+    .cover-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .cover-tags span {
+      background: #edf2e4;
+      color: #3f6334;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 30px;
+      border: 1px solid #d8e3cb;
+    }
+
+    .start-btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 17px 24px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      background: #5f8d4e;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(95, 141, 78, 0.28);
+      transition: transform 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-main);
+    }
+    .start-btn:active { transform: scale(0.97); background: #4f7a40; }
+
+    .cover-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #9a9f8f;
+    }
+
+    /* ===== 答题区 ===== */
+    .quiz-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .quiz-header h1 {
+      font-size: 1.5rem;
+      color: #263022;
+      font-weight: 900;
+    }
+    .quiz-header span {
+      background: #e9f0df;
+      color: #4c7440;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .subhead {
+      font-size: 0.9rem;
+      color: #6b7562;
+      border-left: 4px solid #a9c397;
+      padding-left: 12px;
+      background: #f4f7ee;
+      border-radius: 0 10px 10px 0;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .progress-section { margin-bottom: 18px; }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #5e6854;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #e8e5da;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #a9c397, #5f8d4e);
+      border-radius: 20px;
+      transition: width 0.25s ease;
+    }
+
+    .question-container { margin: 20px 0 14px; }
+    .question-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #242a20;
+      margin-bottom: 20px;
+      padding: 0 2px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      background: #f6f4ec;
+      border: 1.5px solid #ddd8c8;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2b2a26;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s;
+      cursor: pointer;
+      line-height: 1.35;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-btn:active {
+      background: #edf2e4;
+      border-color: #a9c397;
+      transform: scale(0.995);
+    }
+    .option-btn.selected {
+      background: #e8f0dd;
+      border-color: #5f8d4e;
+      box-shadow: 0 4px 10px rgba(95, 141, 78, 0.13);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #4c7440;
+      font-size: 0.9rem;
+      border: 1.5px solid #cfd8bf;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-letter {
+      background: #5f8d4e;
+      border-color: #5f8d4e;
+      color: #fff;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      margin: 24px 0 6px;
+    }
+
+    .btn {
+      border-radius: 40px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      background: #fbf9f3;
+      border: 1.5px solid #d8d2c2;
+      color: #4a5840;
+      transition: all 0.14s;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-main);
+    }
+    .btn:disabled { opacity: 0.4; pointer-events: none; }
+    .btn-primary {
+      background: #5f8d4e;
+      border-color: #5f8d4e;
+      color: #fff;
+      box-shadow: 0 7px 14px rgba(95, 141, 78, 0.24);
+    }
+    .btn-primary:active { background: #4f7a40; transform: scale(0.98); }
+    .btn-secondary:active { background: #f0f4e8; }
+
+    /* ===== 结果页 ===== */
+    .result-panel {
+      display: none;
+      margin-top: 4px;
+    }
+
+    .result-heading {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #263022;
+      margin: 6px 0 18px;
+    }
+
+    .result-card {
+      background: #f4f1e8;
+      border: 1px solid #e1dccc;
+      border-radius: 22px;
+      padding: 22px 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .result-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 520px) {
+      .result-main { flex-direction: row; align-items: center; }
+      .result-left { flex: 1; }
+      .result-right { flex: 1.15; }
+    }
+
+    .result-left { text-align: left; }
+
+    .rank-label {
+      font-size: 0.86rem;
+      color: #8a9080;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rank-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #242a20;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .rank-title .sym {
+      color: #5f8d4e;
+      margin-right: 4px;
+      font-weight: 900;
+    }
+
+    .rank-desc {
+      font-size: 0.94rem;
+      color: #4f5847;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .rank-meta {
+      font-size: 0.82rem;
+      color: #8a9080;
+      font-weight: 600;
+    }
+
+    .pheromone-box {
+      margin-top: 14px;
+      background: #edf2e4;
+      border: 1px solid #d3e0c6;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .pheromone-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #4c7440;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .pheromone-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #2d3d26;
+      margin-bottom: 4px;
+    }
+    .pheromone-desc {
+      font-size: 0.85rem;
+      color: #5f6956;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .pheromone-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pheromone-notes span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fbf9f3;
+      border: 1px solid #d5dfc8;
+      color: #557047;
+      padding: 4px 9px;
+      border-radius: 20px;
+    }
+
+    .pheromone-extra {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cfdbc2;
+    }
+    .pheromone-extra-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6f7f63;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .pheromone-extra-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pheromone-extra-item {
+      font-size: 0.78rem;
+      color: #5c6a51;
+      line-height: 1.4;
+      display: flex;
+      gap: 6px;
+    }
+    .pheromone-extra-item b {
+      color: #3f6334;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .result-right { position: relative; }
+
+    .big-symbols {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+    .big-symbols span {
+      font-family: var(--font-main);
+      font-size: 3.4rem;
+      line-height: 1;
+      color: #c5cbb8;
+      font-weight: 900;
+      transition: all 0.2s;
+    }
+    .big-symbols span.active {
+      color: #5f8d4e;
+      font-size: 4.6rem;
+      text-shadow: 0 4px 12px rgba(95, 141, 78, 0.16);
+    }
+
+    .type-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-col {
+      background: #fbf9f3;
+      border: 1px solid #e4dfd2;
+      border-radius: 12px;
+      padding: 9px 6px 10px;
+      text-align: center;
+    }
+    .stat-col.active {
+      border-color: #5f8d4e;
+      background: #f0f6e8;
+    }
+
+    .stat-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #5c6652;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .stat-score {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #263022;
+      margin-bottom: 7px;
+    }
+    .stat-bar {
+      height: 6px;
+      border-radius: 10px;
+      background: #e6e2d6;
+      overflow: hidden;
+    }
+    .stat-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 10px;
+      background: #a9c397;
+    }
+    .stat-col.active .stat-bar i { background: #5f8d4e; }
+
+    .dimension-section {
+      background: #fbf9f3;
+      border: 1px solid #e4dfd2;
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #394732;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      width: 6px;
+      height: 16px;
+      border-radius: 4px;
+      background: #5f8d4e;
+    }
+
+    .dimension-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dimension-item { display: flex; flex-direction: column; gap: 5px; }
+    .dimension-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #394732;
+    }
+    .dimension-value {
+      font-weight: 800;
+      color: #4c7440;
+      background: #e8f0dd;
+      padding: 1px 9px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+    }
+    .dimension-bar-bg {
+      height: 8px;
+      background: #e8e5da;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .dimension-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #bfd3ad, #5f8d4e);
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .result-description {
+      background: #f4f7ee;
+      padding: 16px;
+      border-radius: 18px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #2f3a2a;
+      margin-bottom: 18px;
+      border: 1px solid #dbe5cf;
+    }
+
+    .restart-btn { width: 100%; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 420px) {
+      .app { padding: 18px 14px 26px; border-radius: 22px; }
+      .cover-title { font-size: 1.72rem; }
+      .cover-symbol { font-size: 2.8rem; }
+      .question-text { font-size: 1.12rem; }
+      .option-btn { font-size: 0.95rem; padding: 13px 14px; }
+      .rank-title { font-size: 1.65rem; }
+      .big-symbols span { font-size: 2.7rem; }
+      .big-symbols span.active { font-size: 3.7rem; }
+      .type-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="top-bar">
+      <div class="brand">ABO性别信息素测试</div>
+      <div class="menu-icon"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- 封面 -->
+    <div id="coverPage" class="cover">
+      <div class="cover-symbol">α β ω ∞</div>
+      <div class="cover-title">ABO 性别信息素测试</div>
+      <div class="cover-subtitle">25 道题 · 测出你的狼群地位、单一主调信息素与五维倾向</div>
+      <div class="cover-tags">
+        <span>α Alpha 主导者</span>
+        <span>β Beta 协调者</span>
+        <span>ω Omega 独立者</span>
+        <span>∞ Enigma 谜者</span>
+      </div>
+      <button class="start-btn" id="startBtn">点击开始测试</button>
+      <div class="cover-hint">约 2-4 分钟 · 凭第一直觉作答</div>
+    </div>
+
+    <!-- 答题区 -->
+    <div id="quizWrapper" class="hidden">
+      <div class="quiz-header">
+        <h1>ABO性别信息素测试</h1>
+        <span>25题</span>
+      </div>
+      <div class="subhead">点击选项后自动进入下一题，选错了可点“上一题”回来修改</div>
+
+      <div class="progress-section">
+        <div class="progress-text">
+          <span>进度</span>
+          <span id="progressFraction">0 / 25</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="quizArea">
+        <div class="question-container">
+          <div class="question-text" id="questionText">加载中...</div>
+          <div class="options" id="optionsContainer"></div>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="prevBtn" disabled>上一题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果区 -->
+    <div id="resultArea" class="result-panel">
+      <div class="result-heading">你的 ABO性别信息素 组成为：</div>
+
+      <div class="result-card">
+        <div class="result-main">
+          <div class="result-left">
+            <div class="rank-label">你的狼群地位</div>
+            <div class="rank-title" id="resultRankTitle">—</div>
+            <div class="rank-desc" id="resultRankDesc">—</div>
+            <div class="rank-meta" id="resultRankMeta">—</div>
+
+            <div class="pheromone-box">
+              <div class="pheromone-title">你的信息素</div>
+              <div class="pheromone-name" id="pheromoneName">—</div>
+              <div class="pheromone-desc" id="pheromoneDesc">—</div>
+              <div class="pheromone-notes" id="pheromoneNotes"></div>
+
+              <div class="pheromone-extra">
+                <div class="pheromone-extra-title">同类型备选信息素</div>
+                <div class="pheromone-extra-list" id="pheromoneExtraList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-right">
+            <div class="big-symbols" id="bigSymbols">
+              <span data-type="A">α</span>
+              <span data-type="B">β</span>
+              <span data-type="O">ω</span>
+              <span data-type="E">∞</span>
+            </div>
+            <div class="type-stats" id="typeStats"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dimension-section">
+        <div class="section-title">五维人格画像</div>
+        <div class="dimension-grid" id="dimensionGrid"></div>
+      </div>
+
+      <div class="result-description" id="resultDesc"></div>
+      <button class="btn btn-primary restart-btn" id="restartBtn">重新测试</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const questions = [
+        { text: "在团队中，你通常扮演什么角色？", options: ["主导决策的领导者", "协调沟通的粘合剂", "独立完成任务的执行者", "提供创意与灵感的点子王"] },
+        { text: "当有人情绪低落时，你会？", options: ["直接询问并给出解决方案", "安静陪伴，给予空间", "用幽默或轻松话题转移注意力", "分析情绪根源并理性开导"] },
+        { text: "你更倾向于哪种工作环境？", options: ["竞争激烈、目标明确", "和谐友善、互帮互助", "自由灵活、少干涉", "创意迸发、不拘一格"] },
+        { text: "面对冲突时，你的第一反应是？", options: ["正面解决，坚持立场", "退一步，避免矛盾升级", "转移话题，冷处理", "找出双方都能接受的方案"] },
+        { text: "朋友们常说你？", options: ["有魄力，敢作敢当", "温柔体贴，善解人意", "冷静独立，不依赖他人", "古灵精怪，想法很多"] },
+        { text: "做决定时，你更依赖？", options: ["逻辑与效率", "感受与他人的影响", "个人直觉与经验", "创意与可能性"] },
+        { text: "在亲密关系中，你更看重？", options: ["主导权与安全感", "和谐与情感联结", "独立空间与信任", "新鲜感与精神共鸣"] },
+        { text: "你如何处理压力？", options: ["迎难而上，主动解决", "向朋友倾诉，寻求支持", "独自消化，转移注意力", "用创造性方式释放"] },
+        { text: "你觉得自己更像哪种动物？", options: ["狼——目标明确，有领导力", "鹿——温和敏感，重视群体", "猫——独立自我，神秘", "狐——机敏灵活，富有创意"] },
+        { text: "别人向你求助时，你通常？", options: ["给出明确建议，甚至代劳", "耐心倾听，安抚情绪", "提供资源，但不介入太多", "给出意想不到的角度和点子"] },
+        { text: "你更喜欢的沟通方式？", options: ["直接了当，说重点", "委婉温和，顾及感受", "简洁清晰，不拖泥带水", "生动有趣，富有比喻"] },
+        { text: "在聚会中，你通常？", options: ["组织者，活跃气氛", "倾听者，照顾每个人", "观察者，选择性参与", "话题制造者，天马行空"] },
+        { text: "你的房间/办公桌通常？", options: ["井井有条，功能明确", "温馨舒适，有小装饰", "极简，只留必需品", "充满创意物品，有点乱但有序"] },
+        { text: "对待规则，你的态度是？", options: ["规则是效率的保障，应遵守", "规则应兼顾人情，可灵活变通", "只要不越界，自己舒服就好", "规则是用来打破的，创新更重要"] },
+        { text: "你更害怕什么？", options: ["失去控制或权威", "被孤立或不被需要", "被束缚或失去自由", "平庸或没有灵感"] },
+        { text: "你倾向于怎样做计划？", options: ["制定明确步骤并严格执行", "考虑多方感受，留出弹性", "大致方向，随机应变", "头脑风暴，边做边调整"] },
+        { text: "当朋友做了你不认同的事，你会？", options: ["直接指出，说明利害", "委婉提醒，照顾对方面子", "尊重对方选择，不多说", "用玩笑或故事间接表达"] },
+        { text: "你觉得自己更有？", options: ["决断力", "同理心", "独立性", "创造力"] },
+        { text: "在恋爱中，你更倾向于？", options: ["主动追求，掌握节奏", "细心呵护，营造浪漫", "保持个人空间，互相信任", "制造惊喜，保持新鲜感"] },
+        { text: "你更常出现的情绪是？", options: ["坚定、自信", "温暖、柔和", "冷静、疏离", "兴奋、多变"] },
+        { text: "面对新项目，你首先？", options: ["制定目标和分工", "了解团队成员的想法", "评估自己的任务和边界", "构思各种可能性和创意"] },
+        { text: "你更喜欢的音乐类型？", options: ["激昂、节奏感强的", "舒缓、抒情的", "独立、小众的", "实验、混搭的"] },
+        { text: "你如何表达爱意？", options: ["实际行动和承诺", "言语和肢体接触", "给予空间和信任", "制造惊喜和浪漫"] },
+        { text: "别人眼中的你，最突出的特质是？", options: ["可靠、有领导力", "温柔、善解人意", "独立、有主见", "有趣、有创意"] },
+        { text: "你希望别人如何评价你？", options: ["有魄力、值得信赖", "温暖、体贴", "独立、有思想", "有趣、有才华"] }
+      ];
+
+      const typeWeights = [
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[1,3,0,0],[0,4,0,0],[0,0,3,1],[0,1,0,3]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[3,0,0,1],[0,4,0,0],[0,0,3,1],[0,0,1,3]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[3,0,1,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,3,0,1],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[3,1,0,0],[0,4,0,0],[0,0,3,1],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,3,1],[0,0,0,4]],
+        [[3,0,1,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,3,1],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[3,0,0,1],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[3,1,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]],
+        [[4,0,0,0],[0,4,0,0],[0,0,4,0],[0,0,0,4]]
+      ];
+
+      const optionScores = [
+        [[85,30,70,40,80],[40,85,45,50,70],[60,40,85,55,65],[50,55,60,90,50]],
+        [[70,35,60,40,75],[25,90,50,35,60],[45,60,70,75,55],[60,70,55,65,60]],
+        [[80,30,65,40,80],[40,85,40,45,75],[55,35,90,50,65],[50,50,65,95,45]],
+        [[85,30,60,35,80],[30,85,40,40,70],[50,55,75,60,60],[60,70,55,60,65]],
+        [[90,30,65,40,85],[25,95,35,45,70],[55,30,90,50,65],[45,60,60,90,50]],
+        [[80,25,70,35,85],[35,85,40,50,65],[55,30,85,55,70],[45,55,60,95,50]],
+        [[85,30,60,40,80],[35,90,40,45,70],[50,35,90,50,65],[50,60,55,85,50]],
+        [[85,30,70,40,85],[30,90,35,45,65],[55,35,85,50,70],[45,60,55,90,50]],
+        [[90,25,70,35,85],[20,95,35,40,70],[50,30,90,55,65],[45,55,60,95,50]],
+        [[80,35,60,40,80],[25,90,40,45,70],[50,30,85,50,65],[50,55,55,90,50]],
+        [[85,25,70,35,85],[25,90,35,40,70],[55,30,85,50,70],[45,55,55,90,50]],
+        [[90,30,60,40,85],[25,95,35,45,70],[50,30,85,50,65],[50,60,55,90,50]],
+        [[80,30,70,35,85],[30,85,40,50,70],[55,35,90,45,65],[45,50,55,95,50]],
+        [[85,30,65,35,90],[40,85,45,50,70],[55,35,85,55,65],[50,55,60,95,45]],
+        [[90,25,60,35,85],[30,95,35,40,70],[50,30,90,50,65],[45,55,55,90,50]],
+        [[85,30,65,35,90],[35,85,40,45,70],[55,35,85,55,65],[50,55,55,95,50]],
+        [[85,30,65,35,85],[35,90,40,45,70],[50,40,85,50,65],[50,60,55,85,55]],
+        [[90,25,70,35,85],[25,95,35,45,70],[55,30,90,50,65],[45,60,55,95,50]],
+        [[85,30,65,40,85],[30,90,40,50,70],[55,35,90,50,65],[50,55,55,90,50]],
+        [[85,25,70,35,85],[25,95,35,40,70],[55,30,85,50,65],[45,60,55,90,50]],
+        [[90,30,65,40,85],[35,90,40,45,70],[55,35,85,55,65],[50,55,55,95,50]],
+        [[80,30,65,40,85],[30,85,40,50,70],[55,35,85,55,65],[45,55,55,95,50]],
+        [[85,35,60,40,85],[30,95,35,45,70],[55,35,85,50,65],[50,60,55,90,50]],
+        [[90,30,65,40,85],[25,95,35,45,70],[55,30,90,50,65],[45,60,55,90,50]],
+        [[90,30,65,35,85],[25,95,35,45,70],[55,30,90,50,65],[45,60,55,95,50]]
+      ];
+
+      // ===== 20 种信息素：全部单一主香调，简洁描述 =====
+      const pheromoneLibrary = {
+        A: [
+          { name: '雪松 · Cedar', desc: '干燥清冽的木质调，存在感强，沉静而有压迫力。', tags: ['木质', '冷冽', '沉稳'], match: dims => dims.leadership * 0.5 + dims.stability * 0.5 },
+          { name: '岩兰草 · Vetiver', desc: '锋利微苦的根茎香，不多话，但极有分量。', tags: ['根茎', '辛香', '压迫感'], match: dims => dims.leadership * 0.6 + dims.independence * 0.3 + dims.stability * 0.1 },
+          { name: '皮革 · Leather', desc: '温厚干燥的皮革气息，可靠、强势，带支配感。', tags: ['皮革', '温厚', '掌控'], match: dims => dims.leadership * 0.45 + dims.stability * 0.35 + dims.independence * 0.2 },
+          { name: '乌木 · Oud', desc: '深色厚重的木香，不轻易显露，领地意识极强。', tags: ['深木', '厚重', '领地感'], match: dims => dims.leadership * 0.4 + dims.stability * 0.3 + dims.creativity * 0.15 + dims.independence * 0.15 },
+          { name: '杜松 · Juniper', desc: '冷冽清透的针叶香，清醒、有秩序，凛然不可犯。', tags: ['针叶', '冷感', '秩序'], match: dims => dims.leadership * 0.55 + dims.stability * 0.25 + dims.independence * 0.2 }
+        ],
+        B: [
+          { name: '白茶 · White Tea', desc: '柔软干净，不具攻击性，让人本能地放松。', tags: ['茶香', '柔软', '干净'], match: dims => dims.empathy * 0.65 + dims.stability * 0.35 },
+          { name: '燕麦 · Oat', desc: '温热饱足的谷物甜香，安静、治愈、持久。', tags: ['谷物', '暖甜', '治愈'], match: dims => dims.empathy * 0.55 + dims.stability * 0.35 + dims.leadership * 0.1 },
+          { name: '铃兰 · Lily of the Valley', desc: '洁净轻透的花香，像刚洗过的床单，毫无距离感。', tags: ['花香', '洁净', '透明'], match: dims => dims.empathy * 0.6 + dims.stability * 0.25 + dims.independence * 0.15 },
+          { name: '洋甘菊 · Chamomile', desc: '柔甜温和的草本安抚感，像被轻轻拍背。', tags: ['草本', '柔甜', '安抚'], match: dims => dims.empathy * 0.65 + dims.stability * 0.25 + dims.creativity * 0.1 },
+          { name: '棉花 · Cotton', desc: '朴素温暖的织物感，贴近皮肤，可靠而平常。', tags: ['织物', '温暖', '日常'], match: dims => dims.empathy * 0.55 + dims.stability * 0.4 + dims.creativity * 0.05 }
+        ],
+        O: [
+          { name: '鸢尾 · Iris', desc: '微凉湿润的花香，若即若离，留白感很强。', tags: ['花香', '微凉', '距离感'], match: dims => dims.independence * 0.65 + (100 - dims.stability) * 0.2 + dims.empathy * 0.15 },
+          { name: '苔藓 · Moss', desc: '阴凉安静的森林潮气，清醒自足，独来独往。', tags: ['苔藓', '潮湿', '独处'], match: dims => dims.independence * 0.6 + dims.stability * 0.15 + (100 - dims.empathy) * 0.1 + dims.creativity * 0.15 },
+          { name: '墨香 · Ink', desc: '干爽微苦的纸张墨水气息，冷静、克制、不主动靠近。', tags: ['墨香', '纸张', '冷静'], match: dims => dims.independence * 0.55 + dims.creativity * 0.2 + dims.stability * 0.15 + dims.empathy * 0.1 },
+          { name: '薄荷 · Mint', desc: '清透锐利的瞬间降温感，明确划出自己的边界。', tags: ['薄荷', '冷感', '边界'], match: dims => dims.independence * 0.7 + (100 - dims.stability) * 0.15 + dims.leadership * 0.15 },
+          { name: '黑茶 · Dark Tea', desc: '陈沉微涩的时间感，不喧哗，越久越有层次。', tags: ['陈茶', '克制', '时间感'], match: dims => dims.independence * 0.5 + dims.stability * 0.2 + dims.creativity * 0.15 + (100 - dims.empathy) * 0.15 }
+        ],
+        E: [
+          { name: '黑醋栗 · Blackcurrant', desc: '酸甜明亮的浆果香，像雷雨前的空气，难以复刻。', tags: ['果酸', '明亮', '雷雨感'], match: dims => dims.creativity * 0.65 + dims.independence * 0.2 + (100 - dims.stability) * 0.15 },
+          { name: '无花果 · Fig', desc: '青涩微甜的果香，温柔里带一点危险。', tags: ['青果', '微甜', '矛盾'], match: dims => dims.creativity * 0.55 + dims.empathy * 0.2 + dims.independence * 0.15 + (100 - dims.stability) * 0.1 },
+          { name: '苦橙叶 · Petitgrain', desc: '微苦明亮，带电流般的刺激，情绪起伏明显。', tags: ['苦橙', '明亮', '电流感'], match: dims => dims.creativity * 0.6 + (100 - dims.stability) * 0.2 + dims.leadership * 0.1 + dims.independence * 0.1 },
+          { name: '乳香 · Frankincense', desc: '干燥神秘的树脂香，安静却让人无法忽视。', tags: ['树脂', '异域', '神秘'], match: dims => dims.creativity * 0.5 + dims.independence * 0.25 + dims.stability * 0.1 + dims.empathy * 0.15 },
+          { name: '紫苏 · Shiso', desc: '草本辛香带冷感，优雅但不顺从，像精心设计的意外。', tags: ['草本', '冷感', '意外感'], match: dims => dims.creativity * 0.55 + dims.independence * 0.2 + dims.leadership * 0.1 + (100 - dims.stability) * 0.15 }
+        ]
+      };
+
+      const results = {
+        A: { symbol: 'α', rankPrefix: 'Alpha', descShort: '强势、决断，天生掌控全局。', longDesc: '你天生具备领导力与决断力，目标明确，行动力强。在团队中常扮演核心角色，喜欢掌握主动权，追求效率与掌控感。你独立自信，但有时会忽略他人的感受。' },
+        B: { symbol: 'β', rankPrefix: 'Beta', descShort: '忠诚、诚实，善于化解冲突。', longDesc: '你温和、善解人意，擅长维系和谐的人际关系。你重视情感联结，愿意倾听与支持他人，是团队中的粘合剂。你追求稳定与温暖，但可能过于在意他人看法。' },
+        O: { symbol: 'ω', rankPrefix: 'Omega', descShort: '独立、清醒，保持自我边界。', longDesc: '你独立、冷静，注重个人空间与边界。你习惯独自处理问题，不依赖他人，追求自由与自我实现。你思维独立，但有时会显得疏离或难以接近。' },
+        E: { symbol: '∞', rankPrefix: 'Enigma', descShort: '难以归类，灵感与矛盾并存。', longDesc: '你难以被简单归类，思维跳跃而深邃。你同时拥有创造力与独立性，既渴望突破常规，又保持一份神秘的疏离感。你好奇心强，善于从不同角度看待问题，追求新鲜感与精神共鸣。你充满魅力，但情绪多变，让人捉摸不透。' }
+      };
+
+      let currentIndex = 0;
+      let answers = new Array(questions.length).fill(null);
+      let shuffledOrder = [];
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildShuffledOrder() {
+        shuffledOrder = questions.map(() => shuffleArray([0, 1, 2, 3]));
+      }
+
+      const coverPage = document.getElementById('coverPage');
+      const quizWrapper = document.getElementById('quizWrapper');
+      const startBtn = document.getElementById('startBtn');
+      const resultArea = document.getElementById('resultArea');
+      const progressFraction = document.getElementById('progressFraction');
+      const progressFill = document.getElementById('progressFill');
+      const questionText = document.getElementById('questionText');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const prevBtn = document.getElementById('prevBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const resultRankTitle = document.getElementById('resultRankTitle');
+      const resultRankDesc = document.getElementById('resultRankDesc');
+      const resultRankMeta = document.getElementById('resultRankMeta');
+      const pheromoneName = document.getElementById('pheromoneName');
+      const pheromoneDesc = document.getElementById('pheromoneDesc');
+      const pheromoneNotes = document.getElementById('pheromoneNotes');
+      const pheromoneExtraList = document.getElementById('pheromoneExtraList');
+      const bigSymbols = document.getElementById('bigSymbols');
+      const typeStats = document.getElementById('typeStats');
+      const dimensionGrid = document.getElementById('dimensionGrid');
+      const resultDesc = document.getElementById('resultDesc');
+
+      function updateProgress() {
+        const total = questions.length;
+        const answered = answers.filter(a => a !== null).length;
+        progressFraction.textContent = `${answered} / ${total}`;
+        progressFill.style.width = `${(answered / total) * 100}%`;
+      }
+
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        questionText.textContent = `${currentIndex + 1}. ${q.text}`;
+        optionsContainer.innerHTML = '';
+        const order = shuffledOrder[currentIndex];
+        order.forEach((origIdx, displayIdx) => {
+          const optText = q.options[origIdx];
+          const btn = document.createElement('div');
+          btn.className = 'option-btn';
+          if (answers[currentIndex] === origIdx) btn.classList.add('selected');
+          btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + displayIdx)}</span> ${optText}`;
+          btn.addEventListener('click', () => selectOption(origIdx));
+          optionsContainer.appendChild(btn);
+        });
+        prevBtn.disabled = currentIndex === 0;
+        updateProgress();
+      }
+
+      function selectOption(origIdx) {
+        answers[currentIndex] = origIdx;
+        const order = shuffledOrder[currentIndex];
+        const allOptions = optionsContainer.querySelectorAll('.option-btn');
+        allOptions.forEach((btn, displayIdx) => {
+          const btnOrigIdx = order[displayIdx];
+          if (btnOrigIdx === origIdx) btn.classList.add('selected');
+          else btn.classList.remove('selected');
+        });
+        updateProgress();
+
+        setTimeout(() => {
+          if (currentIndex === questions.length - 1) {
+            if (answers.some(a => a === null)) {
+              alert('还有题目未作答，请返回检查。');
+              return;
+            }
+            showResult();
+          } else {
+            currentIndex++;
+            renderQuestion();
+          }
+        }, 180);
+      }
+
+      function handlePrev() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      }
+
+      function computeDimensions() {
+        const totals = [0, 0, 0, 0, 0];
+        for (let i = 0; i < questions.length; i++) {
+          const origIdx = answers[i];
+          if (origIdx === null) continue;
+          const scores = optionScores[i][origIdx];
+          for (let d = 0; d < 5; d++) totals[d] += scores[d];
+        }
+        const avg = totals.map(t => t / questions.length);
+        return { leadership: avg[0], empathy: avg[1], independence: avg[2], creativity: avg[3], stability: avg[4] };
+      }
+
+      function computeTypeScores() {
+        const totals = { A: 0, B: 0, O: 0, E: 0 };
+        for (let i = 0; i < questions.length; i++) {
+          const origIdx = answers[i];
+          if (origIdx === null) continue;
+          const w = typeWeights[i][origIdx];
+          totals.A += w[0]; totals.B += w[1]; totals.O += w[2]; totals.E += w[3];
+        }
+        const rawSum = totals.A + totals.B + totals.O + totals.E;
+        const targetTotal = 40;
+        const scaled = {
+          A: Math.round((totals.A / rawSum) * targetTotal),
+          B: Math.round((totals.B / rawSum) * targetTotal),
+          O: Math.round((totals.O / rawSum) * targetTotal),
+          E: Math.round((totals.E / rawSum) * targetTotal)
+        };
+        let diff = targetTotal - (scaled.A + scaled.B + scaled.O + scaled.E);
+        if (diff !== 0) {
+          const keys = ['A', 'B', 'O', 'E'];
+          let maxKey = keys[0];
+          for (let k of keys) if (scaled[k] > scaled[maxKey]) maxKey = k;
+          scaled[maxKey] += diff;
+        }
+        return scaled;
+      }
+
+      function determineResultType(dims, typeScores) {
+        const combined = {
+          A: typeScores.A * 0.6 + dims.leadership * 0.02 + dims.stability * 0.015,
+          B: typeScores.B * 0.6 + dims.empathy * 0.02 + dims.stability * 0.01,
+          O: typeScores.O * 0.6 + dims.independence * 0.02 + (100 - dims.stability) * 0.01,
+          E: typeScores.E * 0.6 + dims.creativity * 0.02 + dims.independence * 0.01
+        };
+        let best = 'A', bestScore = -1;
+        for (const k of ['A', 'B', 'O', 'E']) {
+          if (combined[k] > bestScore) { bestScore = combined[k]; best = k; }
+        }
+        return best;
+      }
+
+      function pickBestPheromone(typeKey, dims) {
+        const list = pheromoneLibrary[typeKey];
+        let best = list[0], bestScore = -Infinity;
+        list.forEach(p => {
+          const s = p.match(dims);
+          if (s > bestScore) { bestScore = s; best = p; }
+        });
+        const others = list.filter(p => p !== best);
+        return { main: best, others };
+      }
+
+      function showResult() {
+        if (answers.some(a => a === null)) { alert('请回答所有题目后再查看结果。'); return; }
+
+        const dims = computeDimensions();
+        const typeScores = computeTypeScores();
+        const typeKey = determineResultType(dims, typeScores);
+        const data = results[typeKey];
+
+        const dominantScore = typeScores[typeKey];
+        resultRankTitle.innerHTML = `<span class="sym">${data.symbol}</span> ${data.rankPrefix}`;
+        resultRankDesc.textContent = data.descShort;
+
+        const sorted = Object.entries(typeScores).sort((a, b) => b[1] - a[1]);
+        const secondKey = sorted[1][0];
+        const secondData = results[secondKey];
+        resultRankMeta.textContent = `40 分中占 ${dominantScore} 分 · 其次：${secondData.rankPrefix} (${typeScores[secondKey]})`;
+
+        const { main, others } = pickBestPheromone(typeKey, dims);
+        pheromoneName.textContent = main.name;
+        pheromoneDesc.textContent = main.desc;
+        pheromoneNotes.innerHTML = main.tags.map(t => `<span>${t}</span>`).join('');
+        pheromoneExtraList.innerHTML = others.map(p => {
+          return `<div class="pheromone-extra-item"><b>${p.name.split(' · ')[0]}</b><span>${p.tags.join(' / ')}</span></div>`;
+        }).join('');
+
+        bigSymbols.querySelectorAll('span').forEach(el => {
+          if (el.dataset.type === typeKey) el.classList.add('active');
+          else el.classList.remove('active');
+        });
+
+        typeStats.innerHTML = '';
+        const typeKeys = ['A', 'B', 'O', 'E'];
+        typeKeys.forEach(k => {
+          const tData = results[k];
+          const score = typeScores[k];
+          const maxScore = Math.max(...Object.values(typeScores), 1);
+          const percent = (score / maxScore) * 100;
+          const col = document.createElement('div');
+          col.className = 'stat-col' + (k === typeKey ? ' active' : '');
+          col.innerHTML = `
+            <div class="stat-name">${tData.symbol} ${tData.rankPrefix}</div>
+            <div class="stat-score">${score}</div>
+            <div class="stat-bar"><i style="width:${percent}%"></i></div>
+          `;
+          typeStats.appendChild(col);
+        });
+
+        const dimensionNames = ['领导力', '同理心', '独立性', '创造力', '稳定性'];
+        const dimensionValues = [
+          Math.round(dims.leadership), Math.round(dims.empathy),
+          Math.round(dims.independence), Math.round(dims.creativity), Math.round(dims.stability)
+        ];
+        dimensionGrid.innerHTML = '';
+        dimensionNames.forEach((name, i) => {
+          const value = Math.min(100, Math.max(0, dimensionValues[i]));
+          const item = document.createElement('div');
+          item.className = 'dimension-item';
+          item.innerHTML = `
+            <div class="dimension-header"><span>${name}</span><span class="dimension-value">${value}</span></div>
+            <div class="dimension-bar-bg"><div class="dimension-bar-fill" style="width: ${value}%;"></div></div>
+          `;
+          dimensionGrid.appendChild(item);
+        });
+
+        resultDesc.textContent = data.longDesc;
+        quizWrapper.classList.add('hidden');
+        resultArea.style.display = 'block';
+      }
+
+      function restart() {
+        currentIndex = 0;
+        answers = new Array(questions.length).fill(null);
+        buildShuffledOrder();
+        resultArea.style.display = 'none';
+        quizWrapper.classList.remove('hidden');
+        coverPage.classList.add('hidden');
+        renderQuestion();
+        updateProgress();
+      }
+
+      function startQuiz() {
+        coverPage.classList.add('hidden');
+        quizWrapper.classList.remove('hidden');
+        resultArea.style.display = 'none';
+        renderQuestion();
+        updateProgress();
+      }
+
+      function init() {
+        buildShuffledOrder();
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', handlePrev);
+        restartBtn.addEventListener('click', restart);
+        coverPage.classList.remove('hidden');
+        quizWrapper.classList.add('hidden');
+        resultArea.style.display = 'none';
+        renderQuestion();
+        updateProgress();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
